@@ -1,0 +1,374 @@
+/* =========================================
+   RESET E VARIÁVEIS
+   ========================================= */
+:root {
+  --ink: #15191d;
+  --muted: #656a71;
+  --line: #e3e2e0;
+  --navy: #142844;
+  --navy2: #22385d;
+  --paper: #fdfcfb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* =========================================
+   LAYOUT PRINCIPAL (DOIS PAINÉIS)
+   ========================================= */
+.auth-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+/* =========================================
+   PAINEL ESQUERDO (FORMULÁRIO)
+   ========================================= */
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  overflow: hidden;
+}
+
+.auth-form-wrapper {
+  width: 100%;
+  max-width: 380px;
+}
+
+/* LOGO SURGE */
+.auth-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  color: var(--navy);
+}
+
+.auth-logo svg {
+  width: 48px;
+  height: 30px;
+  fill: currentColor;
+}
+
+.auth-logo span {
+  font-style: italic;
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -0.085em;
+  transform: skewX(-8deg);
+}
+
+/* =========================================
+   ANIMAÇÃO DE TROCA DE FORMULÁRIO
+   ========================================= */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.auth-form.hidden {
+  display: none;
+}
+
+.auth-form.fade-out {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
+.auth-form.fade-in {
+  animation: fadeInForm 0.4s ease forwards;
+}
+
+@keyframes fadeInForm {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   HEADER DO FORMULÁRIO
+   ========================================= */
+.auth-header {
+  text-align: left;
+  margin-bottom: 10px;
+}
+
+.auth-header h1 {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+
+.auth-header p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* =========================================
+   INPUTS COM ANIMAÇÃO
+   ========================================= */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.form-group input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  background: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+}
+
+.form-group input:hover:not(:focus) {
+  border-color: #b0b7c3;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--navy);
+  transform: scale(1.02);
+  background-color: #f8f9fb;
+  box-shadow: 0 0 0 4px rgba(20, 40, 68, 0.1), 0 4px 12px rgba(20, 40, 68, 0.1);
+}
+
+@media (max-width: 768px) {
+  .form-group input:focus {
+    transform: none;
+    box-shadow: 0 0 0 3px rgba(20, 40, 68, 0.15);
+  }
+}
+
+/* =========================================
+   BOTÕES PREMIUM
+   ========================================= */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: 2px solid var(--navy);
+  color: var(--navy);
+  background: transparent;
+  width: 100%;
+  overflow: hidden;
+  transition: color 0.3s ease, transform 0.2s ease;
+  z-index: 1;
+  margin-top: 10px;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 100%;
+  background: var(--navy);
+  z-index: -1;
+  transition: width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (hover: hover) {
+  .btn:hover {
+    color: #fff;
+  }
+  .btn:hover::before {
+    width: 100%;
+  }
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+/* =========================================
+   UTILITÁRIOS
+   ========================================= */
+.password-wrapper {
+  position: relative;
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 16px;
+  padding: 5px;
+}
+
+.auth-message {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: none;
+  text-align: center;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.auth-message.error {
+  background: #fee2e2;
+  color: #991b1b;
+  display: block;
+}
+
+.auth-message.success {
+  background: #dcfce7;
+  color: #166534;
+  display: block;
+}
+
+.auth-toggle {
+  text-align: center;
+  font-size: 14px;
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.auth-toggle a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.auth-toggle a:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   PAINEL DIREITO (IMAGEM)
+   ========================================= */
+.auth-image-side {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  transition: background-image 0.8s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 40px;
+}
+
+.auth-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(20, 40, 68, 0.7) 0%, transparent 60%);
+}
+
+.auth-quote {
+  position: relative;
+  z-index: 10;
+  color: #fff;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.5;
+  padding-bottom: 20px;
+}
+
+.auth-quote cite {
+  display: block;
+  font-size: 14px;
+  font-weight: 300;
+  margin-top: 12px;
+  opacity: 0.8;
+  font-style: normal;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* =========================================
+   RESPONSIVIDADE (MOBILE)
+   ========================================= */
+@media (max-width: 768px) {
+  body {
+    overflow: auto;
+  }
+
+  .auth-container {
+    grid-template-columns: 1fr;
+    min-height: 100vh;
+  }
+
+  .auth-image-side {
+    display: none;
+  }
+
+  .auth-form-side {
+    padding: 24px;
+    padding-top: 60px;
+  }
+
+  .auth-logo {
+    justify-content: center;
+    margin-bottom: 30px;
+  }
+
+  .auth-header {
+    text-align: center;
+  }
+
+  .btn {
+    padding: 18px 24px;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+}
