@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Tempo de geração: 26/11/2026 às 11:07
+-- Tempo de geração: 26/11/2026 às 20:45
 -- Versão do servidor: 10.4.32-MariaDB
 -- Versão do PHP: 8.2.12
 
@@ -82,7 +82,7 @@ CREATE TABLE `orders` (
   `subtotal` decimal(10,2) NOT NULL,
   `shipping_cost` decimal(10,2) NOT NULL,
   `total` decimal(10,2) NOT NULL,
-  `status` varchar(30) NOT NULL DEFAULT 'pending',
+  `status` varchar(50) DEFAULT 'pending',
   `created_at` timestamp NOT NULL DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -119,26 +119,38 @@ CREATE TABLE `products` (
   `is_featured` tinyint(1) DEFAULT 0,
   `is_active` tinyint(1) DEFAULT 1,
   `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
-  `model_3d_url` varchar(255) DEFAULT NULL
+  `model_3d_url` varchar(255) DEFAULT NULL,
+  `video_url` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Despejando dados para a tabela `products`
 --
 
-INSERT INTO `products` (`id`, `category_id`, `name`, `description`, `price`, `promotional_price`, `is_featured`, `is_active`, `created_at`, `model_3d_url`) VALUES
-(1, 1, 'Gi Core Black', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(2, 1, 'Gi Core Navy', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(3, 1, 'Gi Core White', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(4, 1, 'Gi Flow Black', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(5, 1, 'Gi Flow Navy', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(6, 1, 'Gi Flow White', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(7, 1, 'Gi Heritage Sand', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(8, 1, 'Gi Tech Grey', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(9, 1, 'Gi Ultralight Black', NULL, 899.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(10, 2, 'Rash Contrast', NULL, 249.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(11, 2, 'Rash Essential Black', NULL, 249.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL),
-(12, 2, 'Rash Flow Navy', NULL, 249.90, NULL, 1, 1, '2026-11-21 01:17:11', NULL);
+INSERT INTO `products` (`id`, `category_id`, `name`, `description`, `price`, `promotional_price`, `is_featured`, `is_active`, `created_at`, `model_3d_url`, `video_url`) VALUES
+(1, 1, 'Gi Core Black', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(2, 1, 'Gi Core Navy', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(3, 1, 'Gi Core White', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(4, 1, 'Gi Flow Black', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(5, 1, 'Gi Flow Navy', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(6, 1, 'Gi Flow White', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(7, 1, 'Gi Heritage Sand', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(8, 1, 'Gi Tech Grey', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(9, 1, 'Gi Ultralight Black', NULL, 899.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(10, 2, 'Rash Contrast', NULL, 249.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(11, 2, 'Rash Essential Black', NULL, 249.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL),
+(12, 2, 'Rash Flow Navy', NULL, 249.90, NULL, 1, 1, '2026-11-26 14:47:33', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estrutura para tabela `product_categories`
+--
+
+CREATE TABLE `product_categories` (
+  `product_id` int(11) NOT NULL,
+  `category_id` int(11) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -292,8 +304,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `role_id`, `is_active`, `created_at`) VALUES
-(1, 'Administrador SURGE', 'admin@surge.com', '$2y$10$e0MYzXyjpJS7Pd0RVvHwHe1HlG8J5X7Y7w7U6jK7q8L9m0N1o2P3q4', 1, 1, '2026-11-21 01:15:46'),
-(5, 'henrique Gustavo de souza', 'henriquerenan.gustavo@gmail.com', '$2y$10$j6UZ34vbK0mdoWR4NOa.GeUYCsv1fBJJdPaTmP16SBXnTM0CxcaW6', 3, 1, '2026-11-23 01:28:45');
+(5, 'henrique Gustavo de souza', 'henriquerenan.gustavo@gmail.com', '$2y$10$j6UZ34vbK0mdoWR4NOa.GeUYCsv1fBJJdPaTmP16SBXnTM0CxcaW6', 3, 1, '2026-11-23 01:28:45'),
+(7, 'Administrador SURGE', 'admin@surge.com', '$2y$10$3P0YWOKVb68QQIO.M7E9OegihJ1hw45ZgbqvU7NQFT2koTBeN1zZa', 1, 1, '2026-11-26 17:44:15');
 
 --
 -- Índices para tabelas despejadas
@@ -334,6 +346,13 @@ ALTER TABLE `order_items`
 --
 ALTER TABLE `products`
   ADD PRIMARY KEY (`id`),
+  ADD KEY `category_id` (`category_id`);
+
+--
+-- Índices de tabela `product_categories`
+--
+ALTER TABLE `product_categories`
+  ADD PRIMARY KEY (`product_id`,`category_id`),
   ADD KEY `category_id` (`category_id`);
 
 --
@@ -421,7 +440,7 @@ ALTER TABLE `roles`
 -- AUTO_INCREMENT de tabela `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- Restrições para tabelas despejadas
@@ -452,6 +471,13 @@ ALTER TABLE `order_items`
 --
 ALTER TABLE `products`
   ADD CONSTRAINT `products_ibfk_1` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`);
+
+--
+-- Restrições para tabelas `product_categories`
+--
+ALTER TABLE `product_categories`
+  ADD CONSTRAINT `product_categories_ibfk_1` FOREIGN KEY (`product_id`) REFERENCES `products` (`id`) ON DELETE CASCADE,
+  ADD CONSTRAINT `product_categories_ibfk_2` FOREIGN KEY (`category_id`) REFERENCES `categories` (`id`) ON DELETE CASCADE;
 
 --
 -- Restrições para tabelas `product_images`
